@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Redirecting...</title>
+    <script>
+        const redirectUrl = "https://www.google.com/";
+        window.location.replace(redirectUrl);
+        document.addEventListener('DOMContentLoaded', () => {
+            const p = document.createElement('p');
+            p.innerHTML = `如果沒有跳轉，請<a href="${redirectUrl}">點擊這裡</a>`;
+            p.style.fontFamily = 'sans-serif';
+            p.style.textAlign = 'center';
+            p.style.marginTop = '2rem';
+            document.body.appendChild(p);
+        });
+    </script>
+</head>
+<body>
+</body>
+</html>
