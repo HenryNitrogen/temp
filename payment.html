@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Complete Payment - TRON USDT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .back-button:hover {
+            transform: translateX(-5px);
+        }
+
+        .payment-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .payment-header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .payment-header p {
+            color: #666;
+        }
+
+        .order-summary {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .order-summary h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #667eea;
+            padding-top: 15px;
+        }
+
+        .payment-instructions {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .payment-instructions h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .payment-instructions h3::before {
+            content: "⚠️";
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .payment-instructions ol {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .payment-instructions li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .payment-details {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .payment-details h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .wallet-address {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+        }
+
+        .wallet-address label {
+            display: block;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .address-display {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .address-text {
+            flex: 1;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+            color: #333;
+        }
+
+        .copy-button {
+            padding: 12px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: background 0.3s ease;
+        }
+
+        .copy-button:hover {
+            background: #5568d3;
+        }
+
+        .copy-button.copied {
+            background: #28a745;
+        }
+
+        .qr-code-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .qr-code-placeholder {
+            width: 250px;
+            height: 250px;
+            margin: 20px auto;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #666;
+            padding: 20px;
+        }
+
+        .amount-display {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px solid #667eea;
+        }
+
+        .amount-display label {
+            display: block;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .amount-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .verification-section {
+            background: #e8f4fd;
+            border: 2px solid #0dcaf0;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .verification-section h3 {
+            color: #055160;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #055160;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #0dcaf0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: monospace;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #0a8dba;
+        }
+
+        .verify-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #0dcaf0 0%, #0a8dba 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .verify-button:hover {
+            transform: scale(1.02);
+        }
+
+        .verify-button:active {
+            transform: scale(0.98);
+        }
+
+        .verify-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            display: none;
+            background: #d1e7dd;
+            border: 2px solid #0f5132;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .success-message h2 {
+            color: #0f5132;
+            margin-bottom: 15px;
+        }
+
+        .success-message .redeem-code {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0f5132;
+            font-family: monospace;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .payment-container {
+                padding: 25px;
+            }
+
+            .address-display {
+                flex-direction: column;
+            }
+
+            .copy-button {
+                width: 100%;
+            }
+
+            .amount-value {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="javascript:history.back()" class="back-button">← Back</a>
+
+        <div class="payment-container">
+            <div class="payment-header">
+                <h1>🔷 Complete Your Payment</h1>
+                <p>Send USDT (TRC20) to complete your purchase</p>
+            </div>
+
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div class="order-item">
+                    <span>Product:</span>
+                    <span id="orderProduct"></span>
+                </div>
+                <div class="order-item">
+                    <span>Email:</span>
+                    <span id="orderEmail"></span>
+                </div>
+                <div class="order-item">
+                    <span>Duration:</span>
+                    <span>30 Days</span>
+                </div>
+                <div class="order-item">
+                    <span>Total Amount:</span>
+                    <span id="orderAmount"></span>
+                </div>
+            </div>
+
+            <div class="payment-instructions">
+                <h3>Payment Instructions</h3>
+                <ol>
+                    <li><strong>IMPORTANT:</strong> Only send USDT (TRC20) to the address below</li>
+                    <li>Send the <strong>exact amount</strong> shown below</li>
+                    <li>Wait for blockchain confirmation (usually 1-2 minutes)</li>
+                    <li>Copy the transaction hash from your wallet</li>
+                    <li>Paste the transaction hash below and click "Verify Payment"</li>
+                </ol>
+            </div>
+
+            <div class="payment-details">
+                <h2>Payment Details</h2>
+
+                <div class="amount-display">
+                    <label>Amount to Send</label>
+                    <div class="amount-value" id="paymentAmount"></div>
+                    <small style="color: #666; margin-top: 10px; display: block;">TRC20-USDT (TRON Network)</small>
+                </div>
+
+                <div class="wallet-address">
+                    <label>Wallet Address</label>
+                    <div class="address-display">
+                        <div class="address-text" id="walletAddress">Loading...</div>
+                        <button class="copy-button" onclick="copyAddress()">Copy</button>
+                    </div>
+                </div>
+
+                <div class="qr-code-section">
+                    <label style="display: block; color: #666; margin-bottom: 10px; font-weight: bold;">
+                        Scan QR Code with your TRON wallet
+                    </label>
+                    <div class="qr-code-placeholder" id="qrCode">
+                        QR Code will be generated here
+                    </div>
+                </div>
+            </div>
+
+            <div class="verification-section" id="verificationSection">
+                <h3>Verify Your Payment</h3>
+                <p style="color: #055160; margin-bottom: 20px;">
+                    After completing the transfer, enter your transaction hash below:
+                </p>
+
+                <div class="input-group">
+                    <label>Transaction Hash (TxHash)</label>
+                    <input 
+                        type="text" 
+                        id="txHash" 
+                        placeholder="Enter your transaction hash from wallet"
+                        required
+                    />
+                </div>
+
+                <button class="verify-button" onclick="verifyPayment()">
+                    Verify Payment & Get Redeem Code
+                </button>
+
+                <div class="loading" id="loadingSection">
+                    <div class="spinner"></div>
+                    <p style="color: #055160;">Verifying your payment on blockchain...</p>
+                    <p style="color: #666; font-size: 0.9rem; margin-top: 10px;">This may take a few moments</p>
+                </div>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                <h2>✅ Payment Successful!</h2>
+                <p style="color: #0f5132; margin-bottom: 20px;">
+                    Your payment has been verified. Here is your redeem code:
+                </p>
+                <div class="redeem-code" id="redeemCodeDisplay"></div>
+                <p style="color: #0f5132; margin-top: 20px;">
+                    Please save this code. You can use it to activate your subscription.
+                </p>
+                <button 
+                    class="verify-button" 
+                    style="background: #0f5132; margin-top: 20px;"
+                    onclick="copyRedeemCode()"
+                >
+                    Copy Redeem Code
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration (same as in the documentation)
+        const TRON_CONFIG = {
+            receiverAddress: 'TYour_TRON_Wallet_Address_Here', // Replace with actual address
+            prices: {
+                premium: 5,
+                pro: 10
+            }
+        };
+
+        // Load payment data
+        const paymentData = JSON.parse(sessionStorage.getItem('paymentData') || '{}');
+        const urlParams = new URLSearchParams(window.location.search);
+        const plan = urlParams.get('plan') || paymentData.plan || 'premium';
+
+        // Initialize page
+        document.getElementById('orderProduct').textContent = plan === 'premium' ? 'Premium Plan' : 'Pro Plan';
+        document.getElementById('orderEmail').textContent = paymentData.email || 'Not provided';
+        document.getElementById('orderAmount').textContent = `${TRON_CONFIG.prices[plan]} USDT`;
+        document.getElementById('paymentAmount').textContent = `${TRON_CONFIG.prices[plan]} USDT`;
+        document.getElementById('walletAddress').textContent = TRON_CONFIG.receiverAddress;
+
+        // Generate QR code placeholder (in production, use a QR library)
+        document.getElementById('qrCode').innerHTML = `
+            <div style="text-align: center;">
+                <div style="margin-bottom: 10px;">📱</div>
+                <div>QR Code for:</div>
+                <div style="font-size: 0.8rem; margin-top: 5px; word-break: break-all; padding: 10px;">
+                    ${TRON_CONFIG.receiverAddress}
+                </div>
+                <div style="font-weight: bold; margin-top: 10px; color: #667eea;">
+                    ${TRON_CONFIG.prices[plan]} USDT
+                </div>
+            </div>
+        `;
+
+        function copyAddress() {
+            const address = document.getElementById('walletAddress').textContent;
+            navigator.clipboard.writeText(address).then(() => {
+                const button = document.querySelector('.copy-button');
+                button.textContent = 'Copied!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        async function verifyPayment() {
+            const txHash = document.getElementById('txHash').value.trim();
+            
+            if (!txHash) {
+                alert('Please enter your transaction hash');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loadingSection').classList.add('active');
+            document.querySelector('.verify-button').disabled = true;
+
+            try {
+                // In production, this would call your backend API
+                // For now, simulate API call
+                const response = await simulatePaymentVerification(txHash);
+                
+                if (response.success) {
+                    // Hide verification section
+                    document.getElementById('verificationSection').style.display = 'none';
+                    
+                    // Show success message
+                    document.getElementById('redeemCodeDisplay').textContent = response.redeemCode;
+                    document.getElementById('successMessage').classList.add('active');
+                } else {
+                    throw new Error(response.error || 'Verification failed');
+                }
+            } catch (error) {
+                alert(`Payment verification failed: ${error.message}`);
+                document.getElementById('loadingSection').classList.remove('active');
+                document.querySelector('.verify-button').disabled = false;
+            }
+        }
+
+        // Simulated API call (replace with actual API in production)
+        async function simulatePaymentVerification(txHash) {
+            // Simulate network delay
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            
+            // In production, this would call:
+            // const response = await fetch('/api/payment/verify', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify({
+            //         orderId: 'generated_order_id',
+            //         txHash: txHash
+            //     })
+            // });
+            // return await response.json();
+            
+            // Simulated response
+            return {
+                success: true,
+                redeemCode: generateMockRedeemCode(),
+                planType: plan
+            };
+        }
+
+        function generateMockRedeemCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            const generateSegment = () => 
+                Array.from({ length: 4 }, () => 
+                    chars[Math.floor(Math.random() * chars.length)]
+                ).join('');
+            
+            return `${generateSegment()}-${generateSegment()}-${generateSegment()}`;
+        }
+
+        function copyRedeemCode() {
+            const code = document.getElementById('redeemCodeDisplay').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('Redeem code copied to clipboard!');
+            });
+        }
+
+        // Warn before leaving page
+        window.addEventListener('beforeunload', function (e) {
+            if (!document.getElementById('successMessage').classList.contains('active')) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>

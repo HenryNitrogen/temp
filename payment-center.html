@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Center - Kahoot Quiz Helper</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            padding: 30px 0;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .product-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .badge-premium {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .badge-pro {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .product-card h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .product-price span {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .product-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+
+        .product-features li:before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+
+        .buy-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .buy-button:hover {
+            transform: scale(1.05);
+        }
+
+        .buy-button:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding: 20px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .product-card {
+                padding: 20px;
+            }
+
+            .product-price {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💳 Payment Center</h1>
+            <p>Choose your plan and unlock premium features</p>
+        </header>
+
+        <div class="products-grid">
+            <!-- Premium Plan -->
+            <div class="product-card" onclick="goToProduct('premium')">
+                <span class="product-badge badge-premium">PREMIUM</span>
+                <h2>Premium Plan</h2>
+                <div class="product-price">
+                    5 <span>USDT</span>
+                </div>
+                <ul class="product-features">
+                    <li>Basic AI Quiz Assistant</li>
+                    <li>30 Days Access</li>
+                    <li>Fast Answer Detection</li>
+                    <li>Standard Support</li>
+                    <li>Mobile & Desktop Access</li>
+                </ul>
+                <button class="buy-button">Purchase Now</button>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="product-card" onclick="goToProduct('pro')">
+                <span class="product-badge badge-pro">PRO</span>
+                <h2>Pro Plan</h2>
+                <div class="product-price">
+                    10 <span>USDT</span>
+                </div>
+                <ul class="product-features">
+                    <li>Advanced AI Quiz Assistant</li>
+                    <li>30 Days Access</li>
+                    <li>Instant Answer Detection</li>
+                    <li>Priority Support</li>
+                    <li>Mobile & Desktop Access</li>
+                    <li>Advanced Analytics</li>
+                    <li>Custom Settings</li>
+                </ul>
+                <button class="buy-button">Purchase Now</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Kahoot Quiz Helper. All rights reserved.</p>
+            <p>Secure payment powered by TRON blockchain</p>
+        </footer>
+    </div>
+
+    <script>
+        function goToProduct(plan) {
+            window.location.href = `product.html?plan=${plan}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details - Payment Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .back-button:hover {
+            transform: translateX(-5px);
+        }
+
+        .product-detail {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .product-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .badge-premium {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .badge-pro {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .price-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .price span {
+            font-size: 1.5rem;
+            color: #666;
+        }
+
+        .duration {
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .features-section {
+            margin: 30px 0;
+        }
+
+        .features-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.3rem;
+        }
+
+        .payment-section {
+            margin-top: 30px;
+        }
+
+        .payment-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .payment-method {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .payment-method:hover {
+            border-color: #667eea;
+        }
+
+        .payment-method.selected {
+            border-color: #667eea;
+            background: #e8eaf6;
+        }
+
+        .payment-method-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+
+        .payment-details h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .payment-details p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .radio-circle {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #667eea;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .payment-method.selected .radio-circle::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #667eea;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .email-section {
+            margin: 30px 0;
+        }
+
+        .email-section label {
+            display: block;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .email-section input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .email-section input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkout-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            margin-top: 20px;
+        }
+
+        .checkout-button:hover {
+            transform: scale(1.02);
+        }
+
+        .checkout-button:active {
+            transform: scale(0.98);
+        }
+
+        .checkout-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .price {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="payment-center.html" class="back-button">← Back to Products</a>
+
+        <div class="product-detail">
+            <span class="product-badge" id="productBadge"></span>
+            <h1 id="productTitle"></h1>
+
+            <div class="price-section">
+                <div class="price" id="productPrice"></div>
+                <div class="duration">Valid for 30 days</div>
+            </div>
+
+            <div class="features-section">
+                <h2>What's Included</h2>
+                <ul class="features-list" id="featuresList"></ul>
+            </div>
+
+            <div class="email-section">
+                <label for="userEmail">Email Address</label>
+                <input 
+                    type="email" 
+                    id="userEmail" 
+                    placeholder="Enter your email address" 
+                    required
+                />
+            </div>
+
+            <div class="payment-section">
+                <h2>Select Payment Method</h2>
+                
+                <div class="payment-method selected" data-method="tron" onclick="selectPayment('tron')">
+                    <div class="payment-method-info">
+                        <div class="payment-icon">🔷</div>
+                        <div class="payment-details">
+                            <h3>TRON (USDT-TRC20)</h3>
+                            <p>Fast and secure blockchain payment</p>
+                        </div>
+                    </div>
+                    <div class="radio-circle"></div>
+                </div>
+
+                <!-- More payment methods can be added here -->
+            </div>
+
+            <button class="checkout-button" onclick="proceedToPayment()">
+                Proceed to Payment
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const planData = {
+            premium: {
+                title: "Premium Plan",
+                price: "5 USDT",
+                badge: "PREMIUM",
+                badgeClass: "badge-premium",
+                features: [
+                    "Basic AI Quiz Assistant",
+                    "30 Days Access",
+                    "Fast Answer Detection",
+                    "Standard Support",
+                    "Mobile & Desktop Access"
+                ]
+            },
+            pro: {
+                title: "Pro Plan",
+                price: "10 USDT",
+                badge: "PRO",
+                badgeClass: "badge-pro",
+                features: [
+                    "Advanced AI Quiz Assistant",
+                    "30 Days Access",
+                    "Instant Answer Detection",
+                    "Priority Support",
+                    "Mobile & Desktop Access",
+                    "Advanced Analytics",
+                    "Custom Settings"
+                ]
+            }
+        };
+
+        let selectedPaymentMethod = 'tron';
+
+        // Get plan from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const plan = urlParams.get('plan') || 'premium';
+        const planInfo = planData[plan];
+
+        // Populate page with plan data
+        document.getElementById('productBadge').textContent = planInfo.badge;
+        document.getElementById('productBadge').className = `product-badge ${planInfo.badgeClass}`;
+        document.getElementById('productTitle').textContent = planInfo.title;
+        document.getElementById('productPrice').innerHTML = planInfo.price;
+
+        const featuresList = document.getElementById('featuresList');
+        planInfo.features.forEach(feature => {
+            const li = document.createElement('li');
+            li.textContent = feature;
+            featuresList.appendChild(li);
+        });
+
+        function selectPayment(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            document.querySelector(`[data-method="${method}"]`).classList.add('selected');
+        }
+
+        function proceedToPayment() {
+            const email = document.getElementById('userEmail').value;
+            
+            if (!email || !email.includes('@')) {
+                alert('Please enter a valid email address');
+                return;
+            }
+
+            // Store data and proceed to payment
+            const paymentData = {
+                email: email,
+                plan: plan,
+                paymentMethod: selectedPaymentMethod
+            };
+
+            // Store in sessionStorage
+            sessionStorage.setItem('paymentData', JSON.stringify(paymentData));
+
+            // Redirect to payment page
+            window.location.href = `payment.html?plan=${plan}`;
+        }
+    </script>
+</body>
+</html>
